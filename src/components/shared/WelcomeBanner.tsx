@@ -2,7 +2,7 @@ import { Church, Cross, Sparkles } from 'lucide-react';
 
 export function WelcomeBanner() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-4 mt-12 lg:mt-20">
       <div className="flex justify-center">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2596be] to-[#62b3d1] flex items-center justify-center shadow-lg shadow-[#2596be]/20">
