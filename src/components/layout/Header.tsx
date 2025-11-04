@@ -9,7 +9,7 @@ import { MegaMenu } from './MegaMenu';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import Autoplay from 'embla-carousel-autoplay';
-import logo from 'figma:asset/80fb3a0c30945d072b5f01bcc64d985ba39f24e4.png';
+const logo = "https://cdn.builder.io/api/v1/image/assets%2F14a91e519c52424ebea6a898e895a7e7%2F76c3549255ec435ab085ad7b6ca8f6bf?format=webp&width=800";
 import { menuStructure } from '../../config/menuStructure';
 
 const tickerItems = [
