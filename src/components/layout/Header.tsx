@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, User, Menu, X, ChevronRight } from 'lucide-react';
 import { Button } from '../ui/button';
@@ -27,6 +27,10 @@ export function Header() {
   const [isTablet, setIsTablet] = useState(false);
   const [showLogo, setShowLogo] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const megaMenuRef = useRef<HTMLDivElement | null>(null);
+  const [menuWrapped, setMenuWrapped] = useState(false);
+
+  const useMobile = isTablet || menuWrapped;
 
   useEffect(() => {
     const checkTablet = () => {
@@ -68,6 +72,34 @@ export function Header() {
     };
   }, [lastScrollY]);
 
+  useEffect(() => {
+    const el = megaMenuRef.current;
+    if (!el) return;
+
+    const checkWrap = () => {
+      if (!el) return;
+      const wrapped = el.scrollWidth > el.clientWidth;
+      setMenuWrapped(wrapped);
+    };
+
+    // Initial check
+    checkWrap();
+
+    const ro = new ResizeObserver(checkWrap);
+    ro.observe(el);
+    window.addEventListener('resize', checkWrap);
+
+    // Also re-check after fonts/images load
+    const loadHandler = () => checkWrap();
+    window.addEventListener('load', loadHandler);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', checkWrap);
+      window.removeEventListener('load', loadHandler);
+    };
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 bg-white shadow-md">
       {/* Ticker */}
@@ -92,7 +124,7 @@ export function Header() {
       {/* Main Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="container mx-auto">
-          {!isTablet ? (
+          {!useMobile ? (
             /* Desktop Header */
             <div className="flex items-center justify-between py-4 px-4">
               {/* Logo */}
@@ -131,7 +163,7 @@ export function Header() {
                   <User className="w-7 h-7 text-[#2596be]" />
                 </Button>
                 
-                {isTablet && (
+                {useMobile && (
                   <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                     <SheetTrigger asChild>
                       <Button variant="ghost" size="icon" className="rounded-full hover:bg-[#e8f4f8] h-12 w-12">
@@ -213,9 +245,9 @@ export function Header() {
       </div>
 
       {/* Desktop Navigation */}
-      {!isTablet && (
+      {!useMobile && (
         <div className="bg-white border-b border-gray-200">
-          <div className="container mx-auto">
+          <div ref={megaMenuRef} className="container mx-auto">
             <MegaMenu />
           </div>
         </div>
