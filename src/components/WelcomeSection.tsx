@@ -173,7 +173,7 @@ export function WelcomeSection() {
             className="space-y-8"
           >
             {/* Badge + Title for small screens (kept in content flow) */}
-            <div className="hidden">
+            <div className="lg:hidden">
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 whileInView={{ scale: 1, rotate: 0 }}
