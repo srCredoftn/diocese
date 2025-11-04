@@ -16,6 +16,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
+      <WelcomeBanner />
       <WelcomeSection />
       <BishopsCarousel />
       <ServicesSection />
