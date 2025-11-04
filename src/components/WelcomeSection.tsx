@@ -16,7 +16,7 @@ export function WelcomeSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
   return (
-    <section ref={sectionRef} className="py-24 lg:py-32 bg-gradient-to-b from-white via-[#f8fbfd] to-white relative overflow-hidden">
+    <section ref={sectionRef} className="pt-6 lg:pt-8 pb-24 lg:pb-32 bg-gradient-to-b from-white via-[#f8fbfd] to-white relative overflow-hidden">
       {/* Vitraux pattern */}
       <StainedGlassPattern />
       
