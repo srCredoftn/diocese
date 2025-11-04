@@ -185,16 +185,18 @@ export function Header() {
               showLogo ? 'py-3' : 'py-0'
             }`}>
               {/* First Row: Logo */}
-              <div 
+              <div
                 className={`flex items-center justify-center transition-all duration-300 ${
                   showLogo ? 'opacity-100 max-h-20 mb-3' : 'opacity-0 max-h-0 overflow-hidden mb-0'
                 }`}
               >
-                <img 
-                  src={logo} 
-                  alt="Archidiocèse de Cotonou" 
-                  className="h-16 w-auto object-contain"
-                />
+                <Link to="/" className="flex items-center">
+                  <img
+                    src={logo}
+                    alt="Archidiocèse de Cotonou"
+                    className="h-16 w-auto object-contain cursor-pointer"
+                  />
+                </Link>
               </div>
 
               {/* Second Row: Icons */}
