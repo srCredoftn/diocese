@@ -1,5 +1,6 @@
 import { HeroSection } from '../components/sections/HeroSection';
 import { WelcomeSection } from '../components/WelcomeSection';
+import { WelcomeBanner } from '../components/shared/WelcomeBanner';
 import { BishopsCarousel } from '../components/BishopsCarousel';
 import { ServicesSection } from '../components/ServicesSection';
 import { EventsCarousel } from '../components/EventsCarousel';
