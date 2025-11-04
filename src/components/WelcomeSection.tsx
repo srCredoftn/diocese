@@ -98,23 +98,6 @@ export function WelcomeSection() {
                 className="w-full h-[600px] object-cover"
               />
 
-              {/* Top centered badge + title for desktop */}
-              <div className="welcome-overlay absolute z-30 flex-col items-center gap-4 px-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2596be] to-[#62b3d1] flex items-center justify-center shadow-lg shadow-[#2596be]/20">
-                    <Church className="w-6 h-6 text-white" />
-                  </div>
-                  <span className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#2596be]/10 to-[#62b3d1]/10 border border-[#2596be]/20 rounded-full text-[#2596be] text-lg">
-                    <Cross className="w-5 h-5" />
-                    Mot de bienvenue
-                    <Sparkles className="w-5 h-5" />
-                  </span>
-                </div>
-
-                <h2 className="mt-2 text-3xl lg:text-5xl text-white font-medium text-center drop-shadow-md leading-tight">
-                  Bienvenue dans notre <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2596be] to-[#62b3d1]">Archidiocèse</span>
-                </h2>
-              </div>
 
               {/* Info overlay (bottom) */}
               <motion.div
