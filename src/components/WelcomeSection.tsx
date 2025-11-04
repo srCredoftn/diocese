@@ -99,7 +99,7 @@ export function WelcomeSection() {
               />
 
               {/* Top centered badge + title for desktop */}
-              <div className="hidden lg:flex absolute top-6 left-1/2 -translate-x-1/2 z-30 flex-col items-center gap-4 px-4">
+              <div className="welcome-overlay absolute z-30 flex-col items-center gap-4 px-4">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2596be] to-[#62b3d1] flex items-center justify-center shadow-lg shadow-[#2596be]/20">
                     <Church className="w-6 h-6 text-white" />
@@ -297,7 +297,7 @@ export function WelcomeSection() {
                 Que vous soyez membre de notre diocèse ou visiteur, nous vous invitons à découvrir les multiples facettes de notre vie ecclésiale : nos paroisses dynamiques, nos œuvres caritatives, nos mouvements spirituels et nos initiatives pastorales.
               </p>
               <p className="text-xl lg:text-2xl text-[#2596be]">
-                Ensemble, continuons à bâtir une Église accueillante, missionnaire et au service de tous, particulièrement des plus démunis. Que le Seigneur vous bénisse abondamment.
+                Ensemble, continuons �� bâtir une Église accueillante, missionnaire et au service de tous, particulièrement des plus démunis. Que le Seigneur vous bénisse abondamment.
               </p>
             </motion.div>
 
