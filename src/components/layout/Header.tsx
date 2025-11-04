@@ -30,7 +30,7 @@ export function Header() {
 
   useEffect(() => {
     const checkTablet = () => {
-      setIsTablet(window.innerWidth < 1280);
+      setIsTablet(window.innerWidth < 992);
     };
     
     checkTablet();
