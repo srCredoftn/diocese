@@ -178,9 +178,9 @@ export function HeroSection() {
           />
 
           {/* Content */}
-          <div className="absolute inset-0 flex items-center">
+          <div className="absolute inset-0 flex justify-center items-center lg:items-start">
             <div className="container mx-auto px-4">
-              <div className="max-w-3xl">
+              <div className="max-w-3xl pt-6 lg:pt-12">
                 {/* Badge */}
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -199,7 +199,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 }}
-                  className="text-5xl lg:text-7xl text-white mb-6 leading-tight"
+                  className="text-5xl lg:text-7xl text-white mb-6 leading-tight text-center"
                 >
                   {events[currentIndex].title}
                 </motion.h2>
@@ -209,7 +209,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="flex flex-wrap gap-6 text-xl text-white/90 mb-6"
+                  className="flex flex-wrap gap-6 text-xl text-white/90 mb-6 justify-center text-center"
                 >
                   <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
                     <Calendar className="w-6 h-6 text-[#62b3d1]" />
@@ -226,7 +226,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
-                  className="text-2xl lg:text-3xl text-gray-200 mb-8 max-w-2xl"
+                  className="text-2xl lg:text-3xl text-gray-200 mb-8 max-w-2xl text-center mx-auto"
                 >
                   {events[currentIndex].description}
                 </motion.p>
@@ -236,7 +236,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.6 }}
-                  className="flex flex-wrap gap-4"
+                  className="flex flex-wrap gap-4 justify-center"
                 >
                   <motion.div
                     whileHover={{ scale: 1.05 }}
