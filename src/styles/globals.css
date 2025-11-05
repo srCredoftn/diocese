@@ -294,3 +294,9 @@ html {
     padding-right: 1rem;
   }
 }
+
+/* Rolled card appearance for closing paragraph */
+.rolled-card {
+  transform-origin: left center;
+  box-shadow: 0 8px 20px rgba(9, 30, 66, 0.08), 0 2px 6px rgba(9,30,66,0.04);
+}
