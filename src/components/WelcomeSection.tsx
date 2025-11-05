@@ -230,7 +230,7 @@ export function WelcomeSection() {
               transition={{ delay: 0.5 }}
               className="space-y-8 text-gray-700 leading-relaxed"
             >
-              <p className="text-xl lg:text-2xl text-gray-700 max-w-3xl mx-auto text-center">
+              <p className="text-xl lg:text-2xl text-gray-700 max-w-3xl lg:ml-0">
                 Bienvenue sur le site de l’Archidiocèse de Cotonou — une communauté de foi engagée qui invite fidèles et visiteurs à découvrir ses paroisses, ses œuvres caritatives et ses initiatives pastorales, vivant la mission d’accueil et de service envers les plus démunis. Que le Seigneur vous bénisse.
               </p>
             </motion.div>
