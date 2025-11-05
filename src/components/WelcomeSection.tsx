@@ -236,9 +236,11 @@ export function WelcomeSection() {
               <p className="text-xl lg:text-2xl">
                 Que vous soyez membre de notre diocèse ou visiteur, nous vous invitons à découvrir les multiples facettes de notre vie ecclésiale : nos paroisses dynamiques, nos œuvres caritatives, nos mouvements spirituels et nos initiatives pastorales.
               </p>
-              <p className="text-xl lg:text-2xl text-[#2596be] text-center lg:text-center max-w-3xl mx-auto">
-                Ensemble, continuons à bâtir une Église accueillante, missionnaire et au service de tous, particulièrement des plus démunis. Que le Seigneur vous bénisse abondamment.
-              </p>
+              <div className="w-full flex justify-center">
+                <div className="bg-white/95 border-l-4 border-[#2596be] px-6 py-6 rounded-2xl max-w-3xl -mt-8 lg:-mt-12 shadow-lg text-[#2596be] text-center text-xl lg:text-2xl">
+                  Ensemble, continuons à bâtir une Église accueillante, missionnaire et au service de tous, particulièrement des plus démunis. Que le Seigneur vous bénisse abondamment.
+                </div>
+              </div>
             </motion.div>
 
             {/* Signature */}
