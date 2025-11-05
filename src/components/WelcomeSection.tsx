@@ -230,14 +230,9 @@ export function WelcomeSection() {
               transition={{ delay: 0.5 }}
               className="space-y-8 text-gray-700 leading-relaxed"
             >
-              <p className="text-xl lg:text-2xl">
-                Chers frères et sœurs en Christ, c'est avec une grande joie que je vous accueille sur le site web de l'Archidiocèse de Cotonou. Notre communauté de foi est un témoignage vivant de l'amour de Dieu pour son peuple.
+              <p className="text-xl lg:text-2xl text-gray-700 max-w-3xl mx-auto text-center">
+                Bienvenue sur le site de l’Archidiocèse de Cotonou — une communauté de foi engagée qui invite fidèles et visiteurs à découvrir ses paroisses, ses œuvres caritatives et ses initiatives pastorales, vivant la mission d’accueil et de service envers les plus démunis. Que le Seigneur vous bénisse.
               </p>
-              <p className="text-xl lg:text-2xl">
-                Que vous soyez membre de notre diocèse ou visiteur, nous vous invitons à découvrir les multiples facettes de notre vie ecclésiale : nos paroisses dynamiques, nos œuvres caritatives, nos mouvements spirituels et nos initiatives pastorales.
-              </p>
-              <div className="w-full flex justify-center">
-              </div>
             </motion.div>
 
             {/* Signature */}
