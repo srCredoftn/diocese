@@ -18,6 +18,7 @@ export function HomePage() {
       <HeroSection />
       <WelcomeBanner />
       <WelcomeSection />
+      <ClosingParagraph />
       <BishopsCarousel />
       <ServicesSection />
       <DailyWordSection />
