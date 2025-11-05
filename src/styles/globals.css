@@ -275,3 +275,28 @@ html {
     display: none;
   }
 }
+
+/* Show the welcome overlay starting at 992px so it matches header breakpoint */
+.welcome-overlay {
+  display: none !important;
+}
+@media (min-width: 992px) {
+  .welcome-overlay {
+    display: flex !important;
+    top: 1.5rem; /* ~24px */
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Rolled card appearance for closing paragraph */
+.rolled-card {
+  transform-origin: left center;
+  box-shadow: 0 8px 20px rgba(9, 30, 66, 0.08), 0 2px 6px rgba(9,30,66,0.04);
+}

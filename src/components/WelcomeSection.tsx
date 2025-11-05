@@ -16,7 +16,7 @@ export function WelcomeSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
   return (
-    <section ref={sectionRef} className="py-24 lg:py-32 bg-gradient-to-b from-white via-[#f8fbfd] to-white relative overflow-hidden">
+    <section ref={sectionRef} className="pt-6 lg:pt-8 pb-24 lg:pb-32 bg-gradient-to-b from-white via-[#f8fbfd] to-white relative overflow-hidden">
       {/* Vitraux pattern */}
       <StainedGlassPattern />
       
@@ -91,14 +91,15 @@ export function WelcomeSection() {
             >
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#2596be]/30 via-transparent to-transparent z-10" />
-              
+
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1646128441162-6434e10485ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcmNoYmlzaG9wJTIwYmlzaG9wfGVufDF8fHx8MTc2MTU3NDIwOHww&ixlib=rb-4.1.0&q=80&w=1080"
                 alt="Archevêque de Cotonou"
                 className="w-full h-[600px] object-cover"
               />
-              
-              {/* Info overlay */}
+
+
+              {/* Info overlay (bottom) */}
               <motion.div
                 className="absolute bottom-0 left-0 right-0 p-8 z-20"
                 initial={{ y: 100 }}
@@ -117,7 +118,7 @@ export function WelcomeSection() {
                 </div>
               </motion.div>
             </motion.div>
-            
+
             {/* Decorative floating elements */}
             <motion.div
               className="absolute -top-8 -right-8 w-40 h-40 bg-gradient-to-br from-[#2596be]/20 to-[#62b3d1]/20 rounded-full -z-10 blur-2xl"
@@ -154,48 +155,6 @@ export function WelcomeSection() {
             transition={{ duration: 0.8 }}
             className="space-y-8"
           >
-            {/* Badge avec icônes d'église */}
-            <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              whileInView={{ scale: 1, rotate: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="flex items-center gap-4"
-            >
-              <motion.div
-                animate={{ 
-                  rotate: [0, 360],
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2596be] to-[#62b3d1] flex items-center justify-center shadow-lg shadow-[#2596be]/20"
-              >
-                <Church className="w-6 h-6 text-white" />
-              </motion.div>
-              
-              <span className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#2596be]/10 to-[#62b3d1]/10 border border-[#2596be]/20 rounded-full text-[#2596be] text-lg">
-                <Cross className="w-5 h-5" />
-                Mot de bienvenue
-                <Sparkles className="w-5 h-5" />
-              </span>
-            </motion.div>
-            
-            {/* Title */}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl lg:text-6xl text-gray-900 leading-tight"
-            >
-              Bienvenue dans notre{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2596be] to-[#62b3d1]">
-                Archidiocèse
-              </span>
-            </motion.h2>
             
             {/* Quote avec effets de lumière */}
             <motion.div
@@ -271,14 +230,8 @@ export function WelcomeSection() {
               transition={{ delay: 0.5 }}
               className="space-y-8 text-gray-700 leading-relaxed"
             >
-              <p className="text-xl lg:text-2xl">
-                Chers frères et sœurs en Christ, c'est avec une grande joie que je vous accueille sur le site web de l'Archidiocèse de Cotonou. Notre communauté de foi est un témoignage vivant de l'amour de Dieu pour son peuple.
-              </p>
-              <p className="text-xl lg:text-2xl">
-                Que vous soyez membre de notre diocèse ou visiteur, nous vous invitons à découvrir les multiples facettes de notre vie ecclésiale : nos paroisses dynamiques, nos œuvres caritatives, nos mouvements spirituels et nos initiatives pastorales.
-              </p>
-              <p className="text-xl lg:text-2xl text-[#2596be]">
-                Ensemble, continuons à bâtir une Église accueillante, missionnaire et au service de tous, particulièrement des plus démunis. Que le Seigneur vous bénisse abondamment.
+              <p className="text-xl lg:text-2xl text-gray-700 max-w-3xl lg:ml-0">
+                Bienvenue sur le site de l’Archidiocèse de Cotonou — une communauté de foi engagée qui invite fidèles et visiteurs à découvrir ses paroisses, ses œuvres caritatives et ses initiatives pastorales, vivant la mission d’accueil et de service envers les plus démunis. Que le Seigneur vous bénisse.
               </p>
             </motion.div>
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, User, Menu, X, ChevronRight } from 'lucide-react';
 import { Button } from '../ui/button';
@@ -9,7 +9,7 @@ import { MegaMenu } from './MegaMenu';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import Autoplay from 'embla-carousel-autoplay';
-import logo from 'figma:asset/80fb3a0c30945d072b5f01bcc64d985ba39f24e4.png';
+const logo = "https://cdn.builder.io/api/v1/image/assets%2F14a91e519c52424ebea6a898e895a7e7%2F76c3549255ec435ab085ad7b6ca8f6bf?format=webp&width=800";
 import { menuStructure } from '../../config/menuStructure';
 
 const tickerItems = [
@@ -27,10 +27,14 @@ export function Header() {
   const [isTablet, setIsTablet] = useState(false);
   const [showLogo, setShowLogo] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const megaMenuRef = useRef<HTMLDivElement | null>(null);
+  const [menuWrapped, setMenuWrapped] = useState(false);
+
+  const useMobile = isTablet || menuWrapped;
 
   useEffect(() => {
     const checkTablet = () => {
-      setIsTablet(window.innerWidth < 1280);
+      setIsTablet(window.innerWidth < 992);
     };
     
     checkTablet();
@@ -68,6 +72,34 @@ export function Header() {
     };
   }, [lastScrollY]);
 
+  useEffect(() => {
+    const el = megaMenuRef.current;
+    if (!el) return;
+
+    const checkWrap = () => {
+      if (!el) return;
+      const wrapped = el.scrollWidth > el.clientWidth;
+      setMenuWrapped(wrapped);
+    };
+
+    // Initial check
+    checkWrap();
+
+    const ro = new ResizeObserver(checkWrap);
+    ro.observe(el);
+    window.addEventListener('resize', checkWrap);
+
+    // Also re-check after fonts/images load
+    const loadHandler = () => checkWrap();
+    window.addEventListener('load', loadHandler);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', checkWrap);
+      window.removeEventListener('load', loadHandler);
+    };
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 bg-white shadow-md">
       {/* Ticker */}
@@ -92,7 +124,7 @@ export function Header() {
       {/* Main Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="container mx-auto">
-          {!isTablet ? (
+          {!useMobile ? (
             /* Desktop Header */
             <div className="flex items-center justify-between py-4 px-4">
               {/* Logo */}
@@ -131,7 +163,7 @@ export function Header() {
                   <User className="w-7 h-7 text-[#2596be]" />
                 </Button>
                 
-                {isTablet && (
+                {useMobile && (
                   <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                     <SheetTrigger asChild>
                       <Button variant="ghost" size="icon" className="rounded-full hover:bg-[#e8f4f8] h-12 w-12">
@@ -153,16 +185,18 @@ export function Header() {
               showLogo ? 'py-3' : 'py-0'
             }`}>
               {/* First Row: Logo */}
-              <div 
+              <div
                 className={`flex items-center justify-center transition-all duration-300 ${
                   showLogo ? 'opacity-100 max-h-20 mb-3' : 'opacity-0 max-h-0 overflow-hidden mb-0'
                 }`}
               >
-                <img 
-                  src={logo} 
-                  alt="Archidiocèse de Cotonou" 
-                  className="h-16 w-auto object-contain"
-                />
+                <Link to="/" className="flex items-center">
+                  <img
+                    src={logo}
+                    alt="Archidiocèse de Cotonou"
+                    className="h-16 w-auto object-contain cursor-pointer"
+                  />
+                </Link>
               </div>
 
               {/* Second Row: Icons */}
@@ -213,9 +247,9 @@ export function Header() {
       </div>
 
       {/* Desktop Navigation */}
-      {!isTablet && (
+      {!useMobile && (
         <div className="bg-white border-b border-gray-200">
-          <div className="container mx-auto">
+          <div ref={megaMenuRef} className="container mx-auto">
             <MegaMenu />
           </div>
         </div>
